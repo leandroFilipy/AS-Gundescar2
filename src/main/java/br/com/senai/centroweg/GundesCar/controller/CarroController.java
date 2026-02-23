@@ -1,5 +1,7 @@
 package br.com.senai.centroweg.GundesCar.controller;
 
+import br.com.senai.centroweg.GundesCar.dto.CarRequestDTO;
+import br.com.senai.centroweg.GundesCar.dto.CarResponseDTO;
 import br.com.senai.centroweg.GundesCar.model.Carro;
 import br.com.senai.centroweg.GundesCar.service.CarroService;
 import org.springframework.http.ResponseEntity;
@@ -20,17 +22,17 @@ public class CarroController {
     }
 
     @PostMapping("/add")
-    public Carro addCarro(@RequestBody Carro carro){
+    public CarResponseDTO addCarro(@RequestBody CarRequestDTO carRequestDTO){
 
        try{
-           return service.cadastrarCarro(carro);
+           return service.cadastrarCarro(carRequestDTO);
        }catch (SQLException e){
            throw new RuntimeException(e.getMessage());
        }
     }
 
     @GetMapping("/list")
-    public List<Carro> getCarros(){
+    public List<CarResponseDTO> getCarros(){
         try {
             return service.verCarros();
 
@@ -40,7 +42,7 @@ public class CarroController {
     }
 
     @GetMapping("/list/{marca}")
-    public List<Carro> getCarrosFiltrados(@PathVariable String marca){
+    public List<CarResponseDTO> getCarrosFiltrados(@PathVariable String marca){
         try {
             return service.verCarrosFiltrados(marca);
 
@@ -53,8 +55,14 @@ public class CarroController {
     public ResponseEntity<String> comprarCarro(@PathVariable int id){
         try{
             service.escolherCarro(id);
-            service.comprarCarro(id);
-            return ResponseEntity.status(201).body("Carro comprado com sucesso!");
+            CarResponseDTO carro = service.comprarCarro(id);
+            return ResponseEntity.status(201).body("Carro comprado com sucesso!\n" + "\n \nO carro comprado foi: \n"
+                    + "\nid do Carro: " + carro.id()
+                    + "\nmodelo do Carro: " + carro.modelo()
+                    + "\nano do carro: " + carro.ano()
+                    + "\ncor do Carro: " + carro.cor()
+                    + "\npreço do Carro: " + carro.preco()
+                    + "\npeso do Carro: " + carro.peso());
 
         }catch (SQLException e){
             throw new RuntimeException(e.getMessage());

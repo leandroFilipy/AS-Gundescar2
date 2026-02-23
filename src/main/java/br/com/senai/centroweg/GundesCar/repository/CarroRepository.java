@@ -131,7 +131,7 @@ public class CarroRepository {
         return null;
     }
 
-    public void comprarCarro(int id) throws SQLException{
+    public Carro comprarCarro(int id) throws SQLException{
         String query = "DELETE FROM carros WHERE id = ?";
 
         try(Connection conn = Db.conectar();
@@ -140,6 +140,9 @@ public class CarroRepository {
             stmt.setInt(1, id);
             stmt.executeUpdate();
         }
+        return null;
     }
+
+
 
 }
