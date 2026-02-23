@@ -63,6 +63,9 @@ public class CarroService {
         if(carro == null){
             throw new ResponseStatusException(HttpStatus.NOT_FOUND, "Carro não existe");
         }
+        double precoComDesconto = calculadoraDeDesconto.calcularPrecoFinal(carro.getAno(), carro.getPreco());
+        carro.setPreco(precoComDesconto);
+
         CarResponseDTO carResponseDTO = carMapper.paraResposta(carro);
         return carResponseDTO;
     }
