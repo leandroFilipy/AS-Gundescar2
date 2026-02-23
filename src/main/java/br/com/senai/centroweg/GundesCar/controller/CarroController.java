@@ -10,6 +10,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/carros")
+@CrossOrigin(origins = "http://localhost:3000") // URL aqui fagundes
 public class CarroController {
 
     private final CarroService service;

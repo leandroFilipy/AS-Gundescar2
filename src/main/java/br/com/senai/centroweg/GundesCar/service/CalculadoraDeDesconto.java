@@ -2,9 +2,11 @@ package br.com.senai.centroweg.GundesCar.service;
 
 import br.com.senai.centroweg.GundesCar.RegraDeDesconto;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.util.List;
 
+@Component
 public class CalculadoraDeDesconto {
 
     private final List<RegraDeDesconto> regras;

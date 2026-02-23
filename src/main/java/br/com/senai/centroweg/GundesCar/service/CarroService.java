@@ -11,9 +11,12 @@ import java.util.List;
 public class CarroService {
 
     private final CarroRepository carroRepository;
+    private final CalculadoraDeDesconto calculadoraDeDesconto;
 
-    public CarroService (CarroRepository carroRepository){
+
+    public CarroService (CarroRepository carroRepository, CalculadoraDeDesconto calculadoraDeDesconto){
         this.carroRepository=carroRepository;
+        this.calculadoraDeDesconto = calculadoraDeDesconto;
     }
 
     public Carro cadastrarCarro (Carro carro) throws SQLException, SQLException {
@@ -34,6 +37,7 @@ public class CarroService {
     }
 
     public void comprarCarro(int id) throws SQLException{
+
         carroRepository.comprarCarro(id);
     }
 }
