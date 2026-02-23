@@ -48,7 +48,10 @@ public class CarroService {
         List<Carro> carros = carroRepository.verCarrosFiltrados(marca);
         List<CarResponseDTO> dtos = new ArrayList<>();
 
-        for (Carro carro : carros){
+        for (Carro carro : carros) {
+            double precoComDesconto = calculadoraDeDesconto.calcularPrecoFinal(carro.getAno(), carro.getPreco());
+            carro.setPreco(precoComDesconto);
+
             dtos.add(carMapper.paraResposta(carro));
         }
         return dtos;
