@@ -6,9 +6,9 @@ import java.sql.SQLException;
 
 public class Db {
 
-    private static final String URL = "jdbc:mysql://localhost:3306/Gundescar?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true";
+    private static final String URL = "mysql://root:GfWpAKfehFPZIsJZWYahOqXyiAfXXtqy@mysql.railway.internal:3306/railway";
     private static final String NAME = "root";
-    private static final String PASS = "mysqlPW";
+    private static final String PASS = "GfWpAKfehFPZIsJZWYahOqXyiAfXXtqy";
 
     public static Connection conectar() throws SQLException {
         return DriverManager.getConnection(URL, NAME, PASS);

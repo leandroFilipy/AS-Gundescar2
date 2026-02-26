@@ -12,8 +12,11 @@
 	<groupId>br.com.senai.centroweg</groupId>
 	<artifactId>GundesCar</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<packaging>jar</packaging> <name>GundesCar</name>
+	<packaging>pom</packaging> <name>GundesCar</name>
 	<description>Projeto GundesCar - Senai</description>
+	<modules>
+		<module>ocp-errado</module>
+	</modules>
 
 	<properties>
 		<java.version>17</java.version>
