@@ -51,7 +51,7 @@ public class CarroController {
         }
     }
 
-    @GetMapping("/comprar/{id}")
+    @PutMapping("/comprar/{id}")
     public ResponseEntity<String> comprarCarro(@PathVariable int id){
         try{
             service.escolherCarro(id);
